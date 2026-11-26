@@ -3,140 +3,201 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <meta name="description" content="Presentazione del Progetto Esercizio n. 1.">
-  <title>Progetto Esercizio n. 1</title>
+  <meta name="theme-color" content="#1456d8">
+  <meta name="description" content="VerdeVivo: un progetto immaginario per rendere le città più verdi, vive e connesse.">
+  <title>VerdeVivo — La città, in una nuova luce</title>
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #0b1220;
-      --surface: #121d30;
-      --text: #f4f7fb;
-      --muted: #aab7ca;
-      --accent: #83e1c1;
-      --line: rgba(255,255,255,.12);
+      --blue: #1456d8;
+      --green: #19a879;
+      --paper: #f7fbf8;
+      --ink: #15334a;
+      --muted: #5d7482;
+      --white: #ffffff;
+      --line: #dcebe5;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: radial-gradient(ellipse at 80% 0%, #1c3850 0, transparent 42%), var(--bg);
-      color: var(--text);
+      background: var(--paper);
+      color: var(--ink);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.6;
     }
     a { color: inherit; }
-    .wrap { width: min(1080px, calc(100% - 40px)); margin: 0 auto; }
-    header { padding: 26px 0; border-bottom: 1px solid var(--line); }
-    .nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .brand { font-size: .92rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
-    .brand span { color: var(--accent); }
-    nav { display: flex; gap: 22px; flex-wrap: wrap; }
-    nav a { color: var(--muted); text-decoration: none; font-size: .92rem; }
-    nav a:hover { color: var(--accent); }
-    .hero { padding: clamp(76px, 12vw, 142px) 0 96px; max-width: 850px; }
-    .eyebrow { color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
-    h1 { margin: 18px 0; font-size: clamp(3rem, 8vw, 6.4rem); line-height: .98; letter-spacing: -.065em; }
-    h1 span { color: var(--accent); }
-    .lead { max-width: 650px; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.25rem); }
-    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px; }
-    .button { display: inline-block; padding: 12px 18px; border: 1px solid var(--accent); border-radius: 999px; color: #081711; background: var(--accent); font-weight: 750; text-decoration: none; }
-    .button.secondary { color: var(--text); background: transparent; border-color: var(--line); }
-    section { padding: 70px 0; border-top: 1px solid var(--line); }
-    .section-head { max-width: 620px; margin-bottom: 30px; }
-    h2 { margin: 8px 0 12px; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.045em; line-height: 1.1; }
-    p { margin-top: 0; }
-    .muted { color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card { padding: 24px; background: rgba(18,29,48,.82); border: 1px solid var(--line); border-radius: 18px; }
-    .number { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .1em; }
-    h3 { margin: 12px 0 8px; font-size: 1.2rem; }
-    .status { display: inline-flex; align-items: center; gap: 9px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: .9rem; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
-    footer { padding: 28px 0 42px; color: var(--muted); font-size: .9rem; }
-    @media (max-width: 720px) {
-      .grid { grid-template-columns: 1fr; }
-      .nav { align-items: flex-start; flex-direction: column; }
-      nav { gap: 14px; }
-      .hero { padding-top: 76px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    header { background: var(--white); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 850; font-size: 1.12rem; letter-spacing: -.04em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--green); color: var(--white); font-size: 1.1rem; }
+    .brand span:last-child { color: var(--green); }
+    nav { display: flex; gap: 26px; align-items: center; }
+    nav a { color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 650; }
+    nav a:hover { color: var(--blue); }
+    .nav-cta { padding: 10px 17px; border-radius: 999px; background: var(--blue); color: var(--white); text-decoration: none; font-weight: 750; font-size: .9rem; }
+    .hero { padding: clamp(66px, 9vw, 112px) 0 76px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 54px; align-items: center; }
+    .kicker { display: inline-flex; gap: 9px; align-items: center; color: var(--green); font-size: .78rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    .kicker:before { content: ""; width: 24px; height: 3px; background: var(--green); border-radius: 4px; }
+    h1 { margin: 18px 0; max-width: 650px; color: var(--blue); font-size: clamp(3.2rem, 6.7vw, 6.2rem); line-height: .98; letter-spacing: -.075em; }
+    h1 em { color: var(--green); font-style: normal; }
+    .lead { max-width: 560px; color: var(--muted); font-size: clamp(1.05rem, 1.8vw, 1.22rem); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; padding: 13px 20px; border-radius: 999px; background: var(--blue); color: var(--white); text-decoration: none; font-weight: 800; box-shadow: 0 8px 20px rgba(20,86,216,.16); transition: transform .2s ease, box-shadow .2s ease; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(20,86,216,.22); }
+    .button.alt { background: var(--green); box-shadow: 0 8px 20px rgba(25,168,121,.16); }
+    .art { min-height: 410px; position: relative; display: grid; place-items: center; }
+    .sun { position: absolute; width: 290px; height: 290px; border-radius: 50%; background: var(--green); opacity: .13; top: 35px; right: 30px; }
+    .art-card { position: relative; z-index: 1; width: min(100%, 430px); min-height: 340px; padding: 28px; border-radius: 28px; background: var(--blue); color: var(--white); box-shadow: 0 24px 60px rgba(20,86,216,.2); transform: rotate(2deg); }
+    .art-top { display: flex; justify-content: space-between; align-items: center; font-size: .82rem; font-weight: 750; opacity: .9; }
+    .art-symbol { margin: 28px auto 12px; width: 180px; height: 180px; display: grid; place-items: center; border: 2px solid rgba(255,255,255,.35); border-radius: 50%; font-size: 6rem; }
+    .art-card h2 { margin: 8px 0 4px; text-align: center; font-size: 1.6rem; letter-spacing: -.04em; }
+    .art-card p { margin: 0; text-align: center; color: rgba(255,255,255,.8); font-size: .9rem; }
+    .floating { position: absolute; z-index: 2; right: 0; bottom: 16px; padding: 15px 19px; border-radius: 17px; background: var(--green); color: var(--white); font-weight: 800; box-shadow: 0 14px 28px rgba(25,168,121,.2); }
+    section.content { padding: 76px 0; border-top: 1px solid var(--line); }
+    .section-head { max-width: 680px; margin-bottom: 34px; }
+    .section-head h2 { margin: 12px 0; color: var(--blue); font-size: clamp(2.1rem, 4.3vw, 3.5rem); line-height: 1.06; letter-spacing: -.06em; }
+    .section-head p { color: var(--muted); font-size: 1.05rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: var(--white); }
+    .card-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: var(--green); color: var(--white); font-size: 1.35rem; font-weight: 900; }
+    .card:nth-child(2) .card-icon { background: var(--blue); }
+    .card h3 { margin: 17px 0 8px; color: var(--blue); font-size: 1.22rem; }
+    .card p { margin: 0; color: var(--muted); }
+    .impact { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 36px; border-radius: 26px; background: var(--green); color: var(--white); }
+    .impact h2 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.04; letter-spacing: -.055em; }
+    .impact p { margin: 0; color: rgba(255,255,255,.88); }
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .stat { padding: 20px; border: 1px solid rgba(255,255,255,.35); border-radius: 17px; }
+    .stat strong { display: block; font-size: 2rem; line-height: 1.1; }
+    .stat span { font-size: .85rem; color: rgba(255,255,255,.85); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
+    .step { padding: 22px 0; border-top: 3px solid var(--green); }
+    .step:before { counter-increment: step; content: "0" counter(step); color: var(--green); font-weight: 900; letter-spacing: .12em; }
+    .step h3 { margin: 10px 0 6px; color: var(--blue); }
+    .step p { margin: 0; color: var(--muted); }
+    .closing { padding: 76px 28px; text-align: center; }
+    .closing h2 { margin: 12px auto; max-width: 700px; color: var(--blue); font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.05; letter-spacing: -.06em; }
+    .closing p { max-width: 580px; margin: 0 auto; color: var(--muted); }
+    .closing .button { margin-top: 24px; }
+    footer { padding: 28px 0; background: var(--blue); color: var(--white); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: .9rem; }
+    footer p { margin: 0; color: rgba(255,255,255,.8); }
+    @media (max-width: 760px) {
+      .nav { padding: 17px 0; align-items: flex-start; flex-direction: column; }
+      nav { width: 100%; gap: 16px; flex-wrap: wrap; }
+      .nav-cta { display: none; }
+      .hero-grid, .impact { grid-template-columns: 1fr; }
+      .hero-grid { gap: 24px; }
+      .art { min-height: 360px; }
+      .art-card { min-height: 310px; }
+      .art-symbol { width: 145px; height: 145px; font-size: 4.8rem; }
+      .cards, .steps { grid-template-columns: 1fr; }
+      .impact { padding: 26px; }
     }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#" aria-label="Progetto Esercizio numero 1">Progetto <span>/</span> 01</a>
+      <a class="brand" href="#" aria-label="VerdeVivo, homepage"><span class="brand-mark">✳</span> Verde<span>Vivo</span></a>
       <nav aria-label="Navigazione principale">
-        <a href="#progetto">Il progetto</a>
-        <a href="#obiettivi">Obiettivi</a>
-        <a href="#percorso">Percorso</a>
+        <a href="#idea">L'idea</a>
+        <a href="#benefici">I benefici</a>
+        <a href="#roadmap">Il percorso</a>
       </nav>
+      <a class="nav-cta" href="#partecipa">Scopri il progetto ↗</a>
     </div>
   </header>
 
   <main>
-    <div class="wrap">
-      <section class="hero" style="border:0">
-        <div class="eyebrow">Una nuova idea prende forma</div>
-        <h1>Progetto<br><span>Esercizio n. 1</span></h1>
-        <p class="lead">Uno spazio dedicato alla presentazione del primo esercizio: un punto di partenza per mettere in pratica le idee, sperimentare soluzioni e costruire qualcosa passo dopo passo.</p>
-        <div class="actions">
-          <a class="button" href="#progetto">Scopri il progetto</a>
-          <a class="button secondary" href="#obiettivi">Esplora gli obiettivi</a>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="kicker">Un progetto immaginario · 2026</div>
+          <h1>Più verde.<br>Più <em>vita.</em></h1>
+          <p class="lead">VerdeVivo è un'idea semplice: trasformare piccoli spazi urbani in luoghi accoglienti, pieni di natura e occasioni per incontrarsi.</p>
+          <div class="actions">
+            <a class="button" href="#idea">Esplora l'idea</a>
+            <a class="button alt" href="#partecipa">Entra nel progetto ↗</a>
+          </div>
         </div>
-      </section>
+        <div class="art" aria-label="Illustrazione grafica verde e blu">
+          <div class="sun"></div>
+          <div class="art-card">
+            <div class="art-top"><span>VERDEVIVO / 001</span><span>●●●</span></div>
+            <div class="art-symbol" aria-hidden="true">✿</div>
+            <h2>La natura è di tutti.</h2>
+            <p>Una città più fresca, una comunità più vicina.</p>
+          </div>
+          <div class="floating">Piccoli gesti, grande impatto ✦</div>
+        </div>
+      </div>
+    </section>
 
-      <section id="progetto">
+    <section class="content" id="idea">
+      <div class="wrap">
         <div class="section-head">
-          <div class="eyebrow">01 / Panoramica</div>
-          <h2>Le idee diventano esperienza.</h2>
-          <p class="muted">Questa pagina introduce il Progetto Esercizio n. 1. Qui verranno raccolti il contesto, le scelte progettuali e i risultati del lavoro, aggiornandoli man mano che il progetto evolve.</p>
+          <div class="kicker">01 / La visione</div>
+          <h2>Una città da vivere, non solo da attraversare.</h2>
+          <p>Immaginiamo aiuole condivise, micro-giardini e angoli di biodiversità curati insieme. VerdeVivo mette al centro le persone e il loro rapporto quotidiano con gli spazi pubblici.</p>
         </div>
-        <div class="status"><span class="dot" aria-hidden="true"></span> Progetto in fase iniziale</div>
-      </section>
+        <div class="cards">
+          <article class="card"><div class="card-icon">✿</div><h3>Spazi più verdi</h3><p>Riscoprire aree dimenticate e trasformarle in piccoli polmoni verdi accessibili a tutti.</p></article>
+          <article class="card"><div class="card-icon">⌂</div><h3>Comunità attiva</h3><p>Coinvolgere residenti, scuole e associazioni nella cura dei luoghi del quartiere.</p></article>
+          <article class="card"><div class="card-icon">↗</div><h3>Futuro sostenibile</h3><p>Promuovere gesti concreti, attenzione alla biodiversità e nuove abitudini condivise.</p></article>
+        </div>
+      </div>
+    </section>
 
-      <section id="obiettivi">
-        <div class="section-head">
-          <div class="eyebrow">02 / Obiettivi</div>
-          <h2>Su cosa ci concentriamo.</h2>
-          <p class="muted">Tre punti guida per dare una direzione chiara al lavoro.</p>
+    <section class="content" id="benefici">
+      <div class="wrap">
+        <div class="impact">
+          <div>
+            <div class="kicker" style="color:#ffffff">02 / L'impatto immaginato</div>
+            <h2>Il cambiamento comincia vicino a casa.</h2>
+            <p>Questi numeri sono obiettivi ipotetici creati per raccontare il concept: non rappresentano risultati già raggiunti.</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>12</strong><span>micro-giardini da immaginare</span></div>
+            <div class="stat"><strong>300</strong><span>persone da coinvolgere</span></div>
+            <div class="stat"><strong>4</strong><span>quartieri pilota</span></div>
+            <div class="stat"><strong>1</strong><span>comunità più connessa</span></div>
+          </div>
         </div>
-        <div class="grid">
-          <article class="card">
-            <div class="number">01 — IMPARARE</div>
-            <h3>Mettere in pratica</h3>
-            <p class="muted">Trasformare le conoscenze in un esercizio concreto e verificabile.</p>
-          </article>
-          <article class="card">
-            <div class="number">02 — SPERIMENTARE</div>
-            <h3>Provare soluzioni</h3>
-            <p class="muted">Esplorare approcci diversi, osservare cosa funziona e migliorare.</p>
-          </article>
-          <article class="card">
-            <div class="number">03 — REALIZZARE</div>
-            <h3>Condividere il risultato</h3>
-            <p class="muted">Organizzare il lavoro in modo chiaro e presentare il risultato finale.</p>
-          </article>
-        </div>
-      </section>
+      </div>
+    </section>
 
-      <section id="percorso">
+    <section class="content" id="roadmap">
+      <div class="wrap">
         <div class="section-head">
-          <div class="eyebrow">03 / Il percorso</div>
-          <h2>Un passo alla volta.</h2>
-          <p class="muted">Il progetto seguirà un percorso semplice e progressivo: definire il lavoro, svilupparlo e infine raccontare ciò che è stato realizzato.</p>
+          <div class="kicker">03 / Il percorso</div>
+          <h2>Dall'idea al primo germoglio.</h2>
+          <p>Un percorso in tre momenti per passare dall'ispirazione a un progetto concreto.</p>
         </div>
-        <div class="grid">
-          <article class="card"><div class="number">FASE 01</div><h3>Definizione</h3><p class="muted">Chiarire tema, requisiti e risultato atteso.</p></article>
-          <article class="card"><div class="number">FASE 02</div><h3>Sviluppo</h3><p class="muted">Realizzare l'esercizio e documentare le scelte.</p></article>
-          <article class="card"><div class="number">FASE 03</div><h3>Revisione</h3><p class="muted">Verificare il risultato e individuare possibili miglioramenti.</p></article>
+        <div class="steps">
+          <article class="step"><h3>Ascoltare</h3><p>Raccogliere idee, individuare gli spazi e conoscere i desideri del quartiere.</p></article>
+          <article class="step"><h3>Progettare</h3><p>Disegnare insieme le soluzioni, scegliere le piante e pianificare le attività.</p></article>
+          <article class="step"><h3>Coltivare</h3><p>Realizzare i primi interventi e prendersene cura, stagione dopo stagione.</p></article>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
+
+    <section class="closing" id="partecipa">
+      <div class="kicker">Ogni idea mette radici da qualche parte</div>
+      <h2>La città più bella è quella che facciamo crescere insieme.</h2>
+      <p>VerdeVivo è un concept dimostrativo: un punto di partenza per immaginare nuove possibilità e dare forma a una città più verde e accogliente.</p>
+      <a class="button alt" href="#idea">Torna a scoprire VerdeVivo ↑</a>
+    </section>
   </main>
 
   <footer>
-    <div class="wrap">Progetto Esercizio n. 1 <span aria-hidden="true">·</span> Realizzato con curiosità e voglia di imparare.</div>
+    <div class="wrap footer-inner">
+      <strong>✳ VerdeVivo</strong>
+      <p>Progetto dimostrativo · Esercizio n. 1 · 2026</p>
+    </div>
   </footer>
 </body>
 </html>
