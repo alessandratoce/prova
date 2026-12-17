@@ -1,203 +1,50 @@
 <!doctype html>
 <html lang="it">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1456d8">
-  <meta name="description" content="VerdeVivo: un progetto immaginario per rendere le città più verdi, vive e connesse.">
-  <title>VerdeVivo — La città, in una nuova luce</title>
-  <style>
-    :root {
-      --blue: #1456d8;
-      --green: #19a879;
-      --paper: #f7fbf8;
-      --ink: #15334a;
-      --muted: #5d7482;
-      --white: #ffffff;
-      --line: #dcebe5;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-    }
-    a { color: inherit; }
-    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-    header { background: var(--white); border-bottom: 1px solid var(--line); }
-    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 850; font-size: 1.12rem; letter-spacing: -.04em; }
-    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 11px; background: var(--green); color: var(--white); font-size: 1.1rem; }
-    .brand span:last-child { color: var(--green); }
-    nav { display: flex; gap: 26px; align-items: center; }
-    nav a { color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 650; }
-    nav a:hover { color: var(--blue); }
-    .nav-cta { padding: 10px 17px; border-radius: 999px; background: var(--blue); color: var(--white); text-decoration: none; font-weight: 750; font-size: .9rem; }
-    .hero { padding: clamp(66px, 9vw, 112px) 0 76px; overflow: hidden; }
-    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 54px; align-items: center; }
-    .kicker { display: inline-flex; gap: 9px; align-items: center; color: var(--green); font-size: .78rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
-    .kicker:before { content: ""; width: 24px; height: 3px; background: var(--green); border-radius: 4px; }
-    h1 { margin: 18px 0; max-width: 650px; color: var(--blue); font-size: clamp(3.2rem, 6.7vw, 6.2rem); line-height: .98; letter-spacing: -.075em; }
-    h1 em { color: var(--green); font-style: normal; }
-    .lead { max-width: 560px; color: var(--muted); font-size: clamp(1.05rem, 1.8vw, 1.22rem); }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; padding: 13px 20px; border-radius: 999px; background: var(--blue); color: var(--white); text-decoration: none; font-weight: 800; box-shadow: 0 8px 20px rgba(20,86,216,.16); transition: transform .2s ease, box-shadow .2s ease; }
-    .button:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(20,86,216,.22); }
-    .button.alt { background: var(--green); box-shadow: 0 8px 20px rgba(25,168,121,.16); }
-    .art { min-height: 410px; position: relative; display: grid; place-items: center; }
-    .sun { position: absolute; width: 290px; height: 290px; border-radius: 50%; background: var(--green); opacity: .13; top: 35px; right: 30px; }
-    .art-card { position: relative; z-index: 1; width: min(100%, 430px); min-height: 340px; padding: 28px; border-radius: 28px; background: var(--blue); color: var(--white); box-shadow: 0 24px 60px rgba(20,86,216,.2); transform: rotate(2deg); }
-    .art-top { display: flex; justify-content: space-between; align-items: center; font-size: .82rem; font-weight: 750; opacity: .9; }
-    .art-symbol { margin: 28px auto 12px; width: 180px; height: 180px; display: grid; place-items: center; border: 2px solid rgba(255,255,255,.35); border-radius: 50%; font-size: 6rem; }
-    .art-card h2 { margin: 8px 0 4px; text-align: center; font-size: 1.6rem; letter-spacing: -.04em; }
-    .art-card p { margin: 0; text-align: center; color: rgba(255,255,255,.8); font-size: .9rem; }
-    .floating { position: absolute; z-index: 2; right: 0; bottom: 16px; padding: 15px 19px; border-radius: 17px; background: var(--green); color: var(--white); font-weight: 800; box-shadow: 0 14px 28px rgba(25,168,121,.2); }
-    section.content { padding: 76px 0; border-top: 1px solid var(--line); }
-    .section-head { max-width: 680px; margin-bottom: 34px; }
-    .section-head h2 { margin: 12px 0; color: var(--blue); font-size: clamp(2.1rem, 4.3vw, 3.5rem); line-height: 1.06; letter-spacing: -.06em; }
-    .section-head p { color: var(--muted); font-size: 1.05rem; }
-    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .card { padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: var(--white); }
-    .card-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: var(--green); color: var(--white); font-size: 1.35rem; font-weight: 900; }
-    .card:nth-child(2) .card-icon { background: var(--blue); }
-    .card h3 { margin: 17px 0 8px; color: var(--blue); font-size: 1.22rem; }
-    .card p { margin: 0; color: var(--muted); }
-    .impact { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 36px; border-radius: 26px; background: var(--green); color: var(--white); }
-    .impact h2 { margin: 0 0 12px; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.04; letter-spacing: -.055em; }
-    .impact p { margin: 0; color: rgba(255,255,255,.88); }
-    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .stat { padding: 20px; border: 1px solid rgba(255,255,255,.35); border-radius: 17px; }
-    .stat strong { display: block; font-size: 2rem; line-height: 1.1; }
-    .stat span { font-size: .85rem; color: rgba(255,255,255,.85); }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; counter-reset: step; }
-    .step { padding: 22px 0; border-top: 3px solid var(--green); }
-    .step:before { counter-increment: step; content: "0" counter(step); color: var(--green); font-weight: 900; letter-spacing: .12em; }
-    .step h3 { margin: 10px 0 6px; color: var(--blue); }
-    .step p { margin: 0; color: var(--muted); }
-    .closing { padding: 76px 28px; text-align: center; }
-    .closing h2 { margin: 12px auto; max-width: 700px; color: var(--blue); font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.05; letter-spacing: -.06em; }
-    .closing p { max-width: 580px; margin: 0 auto; color: var(--muted); }
-    .closing .button { margin-top: 24px; }
-    footer { padding: 28px 0; background: var(--blue); color: var(--white); }
-    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: .9rem; }
-    footer p { margin: 0; color: rgba(255,255,255,.8); }
-    @media (max-width: 760px) {
-      .nav { padding: 17px 0; align-items: flex-start; flex-direction: column; }
-      nav { width: 100%; gap: 16px; flex-wrap: wrap; }
-      .nav-cta { display: none; }
-      .hero-grid, .impact { grid-template-columns: 1fr; }
-      .hero-grid { gap: 24px; }
-      .art { min-height: 360px; }
-      .art-card { min-height: 310px; }
-      .art-symbol { width: 145px; height: 145px; font-size: 4.8rem; }
-      .cards, .steps { grid-template-columns: 1fr; }
-      .impact { padding: 26px; }
-    }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button { transition: none; } }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b2a">
+<meta name="description" content="Alessandra Toce — LPG Trading. Contatti professionali e collegamenti diretti.">
+<title>Alessandra Toce | LPG Trading</title>
+<style>
+:root{--navy:#101b2a;--navy2:#18283b;--gold:#d8b46a;--cream:#f6f1e7;--muted:#aab7c4;--white:#fff}
+*{box-sizing:border-box}html{min-height:100%;}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px 16px;background:radial-gradient(ellipse at 50% 0%,#263c53 0,#101b2a 62%);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--cream)}
+.card{width:min(100%,430px);overflow:hidden;border:1px solid rgba(216,180,106,.35);border-radius:26px;background:linear-gradient(160deg,#1b2b40,#111c2a 70%);box-shadow:0 28px 80px #0006;position:relative}
+.top{height:8px;background:linear-gradient(90deg,#9b7840,var(--gold),#f1dba8,var(--gold),#9b7840)}
+.inner{padding:38px 30px 30px;text-align:center}
+.monogram{width:82px;height:82px;margin:0 auto 22px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:Georgia,serif;font-size:30px;letter-spacing:-3px;position:relative}
+.monogram:after{content:"";position:absolute;inset:7px;border:1px solid #d8b46a55;border-radius:50%}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.23em;color:var(--gold);font-weight:700}
+h1{margin:13px 0 7px;font-size:clamp(29px,8vw,37px);letter-spacing:-.045em;font-weight:600;color:#fff}
+.role{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.rule{height:1px;background:linear-gradient(90deg,transparent,#d8b46a77,transparent);margin:28px 0}
+.note{font-size:14px;color:var(--muted);line-height:1.7;margin:0 0 25px}
+.links{display:grid;gap:12px}
+.link{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px 18px;border:1px solid #ffffff20;border-radius:13px;background:#ffffff08;color:#fff;text-decoration:none;font-size:14px;font-weight:650;transition:background .2s,border .2s,transform .2s}
+.link:hover{background:#d8b46a18;border-color:#d8b46a88;transform:translateY(-1px)}
+.link.primary{background:var(--gold);color:#101b2a;border-color:var(--gold)}
+.link svg{width:19px;height:19px;flex-shrink:0}
+.footer{padding:18px 24px;text-align:center;border-top:1px solid #ffffff12;color:#7f91a4;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+@media(min-width:500px){.inner{padding:44px 38px 34px}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#" aria-label="VerdeVivo, homepage"><span class="brand-mark">✳</span> Verde<span>Vivo</span></a>
-      <nav aria-label="Navigazione principale">
-        <a href="#idea">L'idea</a>
-        <a href="#benefici">I benefici</a>
-        <a href="#roadmap">Il percorso</a>
-      </nav>
-      <a class="nav-cta" href="#partecipa">Scopri il progetto ↗</a>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="kicker">Un progetto immaginario · 2026</div>
-          <h1>Più verde.<br>Più <em>vita.</em></h1>
-          <p class="lead">VerdeVivo è un'idea semplice: trasformare piccoli spazi urbani in luoghi accoglienti, pieni di natura e occasioni per incontrarsi.</p>
-          <div class="actions">
-            <a class="button" href="#idea">Esplora l'idea</a>
-            <a class="button alt" href="#partecipa">Entra nel progetto ↗</a>
-          </div>
-        </div>
-        <div class="art" aria-label="Illustrazione grafica verde e blu">
-          <div class="sun"></div>
-          <div class="art-card">
-            <div class="art-top"><span>VERDEVIVO / 001</span><span>●●●</span></div>
-            <div class="art-symbol" aria-hidden="true">✿</div>
-            <h2>La natura è di tutti.</h2>
-            <p>Una città più fresca, una comunità più vicina.</p>
-          </div>
-          <div class="floating">Piccoli gesti, grande impatto ✦</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="content" id="idea">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">01 / La visione</div>
-          <h2>Una città da vivere, non solo da attraversare.</h2>
-          <p>Immaginiamo aiuole condivise, micro-giardini e angoli di biodiversità curati insieme. VerdeVivo mette al centro le persone e il loro rapporto quotidiano con gli spazi pubblici.</p>
-        </div>
-        <div class="cards">
-          <article class="card"><div class="card-icon">✿</div><h3>Spazi più verdi</h3><p>Riscoprire aree dimenticate e trasformarle in piccoli polmoni verdi accessibili a tutti.</p></article>
-          <article class="card"><div class="card-icon">⌂</div><h3>Comunità attiva</h3><p>Coinvolgere residenti, scuole e associazioni nella cura dei luoghi del quartiere.</p></article>
-          <article class="card"><div class="card-icon">↗</div><h3>Futuro sostenibile</h3><p>Promuovere gesti concreti, attenzione alla biodiversità e nuove abitudini condivise.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="content" id="benefici">
-      <div class="wrap">
-        <div class="impact">
-          <div>
-            <div class="kicker" style="color:#ffffff">02 / L'impatto immaginato</div>
-            <h2>Il cambiamento comincia vicino a casa.</h2>
-            <p>Questi numeri sono obiettivi ipotetici creati per raccontare il concept: non rappresentano risultati già raggiunti.</p>
-          </div>
-          <div class="stats">
-            <div class="stat"><strong>12</strong><span>micro-giardini da immaginare</span></div>
-            <div class="stat"><strong>300</strong><span>persone da coinvolgere</span></div>
-            <div class="stat"><strong>4</strong><span>quartieri pilota</span></div>
-            <div class="stat"><strong>1</strong><span>comunità più connessa</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="content" id="roadmap">
-      <div class="wrap">
-        <div class="section-head">
-          <div class="kicker">03 / Il percorso</div>
-          <h2>Dall'idea al primo germoglio.</h2>
-          <p>Un percorso in tre momenti per passare dall'ispirazione a un progetto concreto.</p>
-        </div>
-        <div class="steps">
-          <article class="step"><h3>Ascoltare</h3><p>Raccogliere idee, individuare gli spazi e conoscere i desideri del quartiere.</p></article>
-          <article class="step"><h3>Progettare</h3><p>Disegnare insieme le soluzioni, scegliere le piante e pianificare le attività.</p></article>
-          <article class="step"><h3>Coltivare</h3><p>Realizzare i primi interventi e prendersene cura, stagione dopo stagione.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="closing" id="partecipa">
-      <div class="kicker">Ogni idea mette radici da qualche parte</div>
-      <h2>La città più bella è quella che facciamo crescere insieme.</h2>
-      <p>VerdeVivo è un concept dimostrativo: un punto di partenza per immaginare nuove possibilità e dare forma a una città più verde e accogliente.</p>
-      <a class="button alt" href="#idea">Torna a scoprire VerdeVivo ↑</a>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap footer-inner">
-      <strong>✳ VerdeVivo</strong>
-      <p>Progetto dimostrativo · Esercizio n. 1 · 2026</p>
-    </div>
-  </footer>
+<main class="card">
+<div class="top"></div>
+<div class="inner">
+<div class="monogram" aria-label="Iniziali AT">AT</div>
+<div class="eyebrow">Business contact</div>
+<h1>Alessandra Toce</h1>
+<div class="role">LPG Trading</div>
+<div class="rule"></div>
+<p class="note">Per contatti e opportunità professionali,<br>scrivimi o chiamami direttamente.</p>
+<div class="links">
+<a class="link primary" href="tel:+393517522818"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1.1.4 2.1.7 3.1a2 2 0 0 1-.5 2.1L8 10.2a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c1 .4 2 .6 3.1.7a2 2 0 0 1 1.5 1.8z"/></svg>Chiama Alessandra</a>
+<a class="link" href="https://wa.me/393517522818" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.6A8.5 8.5 0 1 1 20.5 11.5Z"/><path d="M8.5 8.2c.4-.7.8-.6 1.1-.6.2 0 .4 0 .6.5l.8 1.8c.1.3 0 .5-.2.7l-.6.7c-.2.2-.2.4 0 .7.5.8 1.3 1.5 2.1 2 .3.2.5.2.7 0l.8-.9c.2-.2.4-.3.7-.2l1.7.8c.3.2.4.3.4.5 0 .4-.2 1-.7 1.3-.5.4-1.2.6-2 .4-1.1-.2-2.5-.9-3.8-2.1-1.1-1-2-2.3-2.3-3.4-.3-.8 0-1.7.7-2.2Z"/></svg>Contatta su WhatsApp</a>
+<a class="link" href="alessandra-toce.vcf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>Salva il contatto</a>
+</div>
+</div>
+<div class="footer">Alessandra Toce · LPG Trading</div>
+</main>
 </body>
 </html>
